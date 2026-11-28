@@ -27,6 +27,32 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v203 · MAJ 86 · la carte spatiale
+- **Carte spatiale** (`#space`, `openSpace`) : écran plein écran dans `#stage` (suit la rotation), dessiné sur `#spCv` à partir de la boucle principale (`SPACE_ON` → `spFrame`, le jeu du menu est mis en pause). Les 8 mondes sont des sphères « 3D » minimalistes (`drawPlanet`, projection `sProj` avec inclinaison) : M1 circuit imprimé et impulsions, M2 géante gazeuse à anneaux et éclairs, M3 croûte et fissures de lave, M4 sphère en fil de fer et pluie de caractères (matrice), M5 tempête avec œil de cyclone, M6 nébuleuse bordeaux/violette, M7 trou noir et disque d’accrétion, M8 galaxie spirale. Portail ∞ pour le mode Infini.
+- Routes entre planètes (faite, voyage dispo en pointillés animés, verrouillée), fond étoilé en 3 couches avec parallaxe, nébuleuses aux couleurs des mondes, étoiles filantes, vaisseau néon qui orbite autour du monde choisi. Glisser pour se déplacer (inertie), toucher une planète pour sa fiche : CHOISIR, JOUER, VOYAGER, rejouer le voyage. Portrait : défilement vertical, fiche en bas ; paysage : défilement horizontal, fiche à droite.
+- **Entrée au menu** (`#bSpace`, `spMenuCard`) : carte « 🪐 CARTE SPATIALE » au-dessus du volet des mondes (gardé), avec la planète du monde choisi qui tourne (`#spMini`), 8 pastilles de progression et une fusée quand un voyage est prêt. Dans le volet, un monde qui attend son voyage affiche 🚀 et ouvre la carte.
+- **Voyage** (`trvStart`, `tvTick`, `tvDraw`) : mini-jeu façon Space Invaders. Le vaisseau suit le doigt (glisser relatif ×1,35, souris ou flèches/Q/D), tir automatique. Formations d’ennemis des deux mondes (formes et couleurs du monde, plus de monde d’arrivée au fil du trajet), plongeons, tirs visés, mortiers qui éclatent, toupies en V. Durée 60 s vers le Monde 2, +10 s par monde (120 s vers le Monde 8). 3 vies, balises à 33 % et 66 % (reprise possible), astéroïdes (bonus garanti), bonus tir triple, cadence ×2, bouclier, +1 vie, nova. Gardien (boss du monde d’arrivée) à 68 % du trajet. Arrivée en hyperespace avec la planète qui grossit.
+- **Déblocage** : `wOpen` = `reqOk` + voyage fait pour les mondes 2 à 8 (`trvNeed`, `meta.trav`). 1er voyage : ◆ 200 + 150 × n° et ✦ 4 + 2 × n° (+ ◆ 80 × n° si le gardien est battu), une seule fois (`meta.travRw`). Rejouable, record par route (`meta.travBest`). Écran de fin : « 🚀 VOYAGER » remplace « MONDE SUIVANT » et lance le trajet depuis la carte.
+- **Migration** (`merge`, `travMig`) : une ancienne sauvegarde garde ses mondes (voyage marqué fait pour tout monde dont le précédent est fini, ou tous si prestige). La récompense du 1er voyage reste à prendre. Les voyages ne repartent pas à zéro au prestige.
+- **Invasion infinie** : dès que le voyage vers le Monde 8 est fait (`invOpen`). Vagues sans fin de tous les mondes, gardien toutes les 75 s, difficulté qui monte, record `meta.travInf`, ◆ score/50 (max 800).
+- **Nuggets manquants** (`nugTopUp`) : 2e touche sur un bouton « IL MANQUE … NUGGETS » (`buyBtn`, `multiBuyBtn` quand seuls les nuggets manquent, boutons de l’Atelier qui ne sont plus grisés) → fenêtre pour acheter pile le manque en diams (0,15 ✦ par nugget, comme la boutique), puis l’achat se relance tout seul. Pas assez de diams → IL MANQUE, 2e touche = boutique.
+- **Profil** : `seenB`/`seenN` (et `coachDone`/`coachRw`) sont maintenant gardés par `merge` : fini les « NOUVEAU » qui reviennent à chaque chargement. Le titre Créateur (donné par le compte) n’est jamais compté comme nouveau.
+- **Fantôme** : coûte aussi ✦ 900 et 💡 95, niveau joueur 120 (entre Prisme et Marée).
+- Guide (nouvelle rubrique), visite guidée, news et traductions mis à jour.
+
+### v202 · MAJ 85 · Saturnus
+- **Transformation Saturnus** (`TRANS.saturne`) : 6 perks de satellites différents parmi `drone`, `satDef`, `satF`, `satB`, `satT`, `satV`, `satL`, `mt_blades` (même compteur x/6 que les éléments, 🪐). Les satellites élémentaires comptent pour les deux : la première transformation complète l’emporte. Le badge d’élément d’une perk reste celui de son élément (`TRBY` ne réécrit plus).
+- **Bonus** : +2 satellites, +1 lame, dégâts des satellites ×1,6 (`s.satK`), satellites, lames et satellites élémentaires 40 % plus rapides (`s.satSpd`), +20 % de PV max.
+- **Anneau de Saturne** (`s.saturn`, dans `satTick`) : bande de 172 à 192 px autour du tank qui détruit les tirs ennemis et fait 60 % de tes dégâts (×satK) aux ennemis qui la traversent (une fois toutes les 0,5 s).
+- **Look** : anneau incliné doré et violet, 3 lunes, couronne à 5 pointes, anneau pointillé et poussière dorée.
+- **Surcharge BIG BANG** : 1 s d’effondrement (les ennemis sont aspirés, l’étoile grossit), supernova (470 px, 9× tes dégâts, flash, tremblement, vibration), puis galaxie de 3 bras spiraux pendant 6 s (540 px, 1,4× tes dégâts toutes les 0,25 s par ennemi, poussée en rotation, casse aussi les blocs).
+- Guide, liste des déblocages, news et traductions mis à jour.
+
+### v201 · Académie et équilibrage
+- **Backrooms (Académie)** : papier peint jaune rayé, moquette tachée, néons qui grésillent et coupent, vraie lampe torche en cône (calque d’obscurité séparé `ONB.dk`), poussière dans le faisceau, mini-carte, et une silhouette au fond du couloir dont les yeux brillent dans le noir… elle disparaît quand la lampe la touche (« … tu l’as vu, toi aussi ? »).
+- **Les murmures (Académie)** : une faille rouge déchire l’écran, l’œil s’ouvre d’un coup (flash, tremblement, vibration), regarde autour, cligne, te fixe pupille dilatée puis se referme lentement (« … il t’a vu. »). Sclère veinée, iris strié, paupières et cils, battement de cœur dans le cadre, trois ombres dont les yeux s’allument un par un, parasites, aberration chromatique, déchirures de l’image.
+- **Équilibrage** : mondes 1 à 8 (hors Nightmare, Oméga, rapides et Backrooms) un peu plus faciles : −7 % de PV et −6 % de dégâts pour les ennemis et les boss (`easyW`). En échange, chaque prestige ajoute +2 % de PV aux ennemis (`prHp`), en plus des +18 % de dégâts déjà en place. Textes du prestige mis à jour.
+
 ### v200 · correctif
 - Académie en paysage : la scène et le texte tiennent dans l’écran (grille `minmax(0,1fr)`, volet de texte qui défile, puces, titres et boutons plus compacts, marges de l’encoche).
 
