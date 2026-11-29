@@ -1,4 +1,6 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v215 (MAJ 98) : vrai arbre de talents radial et interactif, tirs aux couleurs des éléments (calques superposés), perks d’élément en couleur, épée plus lente et plus lourde (parade 50 %), réglages son mieux rangés.
+// v214 (MAJ 97) : planètes redessinées (vraies sphères texturées qui tournent, jour/nuit, nuages, anneaux, trou noir, galaxie, portail) + carte et voyage sans emojis (pictos au trait).
 // v213 (MAJ 96) : carte spatiale pilotable (vaisseau à inertie, autopilote, orbites, boucliers, vue d’ensemble, frise du système, pastilles hors champ, son moteur) + éléments par monde : sang 3, lumière 4, ténèbres 5, incantation 6.
 // v212 (MAJ 95) : boss résistants aux altérations, HUD allégé, infos de niveau réelles, éléments par monde, chance partout, détail nuggets/éliminations, prestige qui garde familiers et châssis, épée 30 % de parade, musiques M4/M5 échangées, pacte/roue sauvés à la reprise.
 // v211 (MAJ 94) : perks les plus forts déplacés vers les mondes 5 à 7, voyage Space Invaders plus long (75 à 150 s).
@@ -17,7 +19,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v213';
+const CACHE = 'survolt-v215';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

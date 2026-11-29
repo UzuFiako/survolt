@@ -27,6 +27,69 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v215 · MAJ 98 · Un vrai arbre de talents
+- **Arbre de talents radial** (bloc « v215 : Arbre de talents radial et interactif », remplace l'ancienne feuille à grilles ; `openTal` ouvre maintenant `talOpenS`) :
+  - écran plein (`#talS`, créé au premier passage par `talBuild`) avec un canvas, la barre du haut (points libres, aide), les 4 puces de branches et la fiche du talent ;
+  - le cœur (Évolution Oméga) au centre ; 4 branches partent de côté et s'enroulent vers le haut et le bas en portrait, vers la gauche et la droite en paysage (`talLay`) ;
+  - les anneaux concentriques sont les paliers `TALREQ` (0, 3, 6, 10, 15, 22 points dans la branche), avec leur seuil écrit dessus ;
+  - chaque branche s'allume jusqu'à son avancée (`talU` : rang atteint plus la fraction vers le suivant), de l'énergie y circule, et de petites pousses décorent le bois ;
+  - talents : cercle (hexagone pour les ultimes), un segment par niveau, icône (`TALIC`), cadenas s'il est fermé, pulsation s'il est achetable ; le cœur a 4 prises qui s'allument avec les ultimes ;
+  - noms affichés à partir d'un certain zoom (toujours pour les ultimes et le talent choisi), placés sans chevauchement (`talLabels` essaie plusieurs places et passe celles qui se gênent) ;
+  - commandes : glisser, pincer, molette, double tape pour zoomer, toucher un talent pour sa fiche ; la caméra suit (`TS.to`), `talFitTo` cadre tout l'arbre ou une branche (puce) avec la place des noms ;
+  - fiche : effet actuel, niveau suivant, coût (et coût jusqu'au max), bonus de +3 % par point, condition d'ouverture avec barre de progression (ou la liste des 4 ultimes pour l'Oméga), boutons APPRENDRE / AMÉLIORER et « +N NIVEAUX » ;
+  - apprendre : anneau lumineux, éclats, impulsion le long de la branche, bandeau « ANNEAU N OUVERT » ou « LE CŒUR S'ÉVEILLE », son et vibration ;
+  - bouton ? (ouvert tout seul la première fois) : tout le fonctionnement en 6 points, et la redistribution (300 diams) ;
+  - animation d'ouverture : les branches poussent depuis le cœur, les talents apparaissent rang par rang.
+- **Tirs aux couleurs des éléments** (bloc « v215 : les tirs prennent la couleur des éléments qui les modifient », près de `shotCol`) :
+  - `shotTints()` lit les stats une fois par image : feu (brûlure, fléau de feu, obus explosifs), glace (Cryo, fléau de glace), foudre (arc électrique, fléau de foudre), poison, sang (saignement, fléau de sang, aura, pacte), lumière, ténèbres (malédiction, fléau, tirs fantômes), incantation (infestation), plus les transformations ;
+  - balles : halo à un anneau par élément (`shGlow`, mis en cache par combinaison), traînée à bandes (`shTrail`), cœur teinté par le 1er élément (liserés des autres sur les thèmes clairs) ;
+  - flammes teintées par élément (`fsprOf`, une couleur par bouffée), aiguilles à liserés, bandes sur les roquettes, disques, rayon laser en couches, éclairs de la Bobine Tesla (`BOLTZ`), croissant et toupie de l'épée.
+- **Perks d'élément en couleur** : `perkEl` / `elPaint` / `elChip`. L'icône, le fond et le contour prennent la couleur de l'élément, avec une étiquette (sauf si la catégorie dit déjà l'élément), dans les cartes, « Mes perks et artefacts », la pause et la fiche d'une perk.
+- **Épée** :
+  - `s.rate ×0,34` et `s.dmg ×4,2` (avant ×0,4 / ×3,6 : même DPS de base) ;
+  - `swRate` : au-delà de 1,4 coup/s, chaque bonus de cadence accélère de moins en moins (2,6 coups/s au plus), et ce qui dépasse multiplie les dégâts (`P.swDm`, `swD()`) ;
+  - le panneau des stats montre la vraie cadence et les vrais dégâts par coup ;
+  - parade : 50 % de chances (avant 30 %).
+- **Réglages** :
+  - « Musique » et « Bruitages » ont leur volume juste en dessous, dans la même carte, grisé quand le son est coupé ;
+  - les barres de volume se touchent et se glissent ;
+  - nouvelle rubrique « En partie » (zoom, canons en alternance, stats en direct) ; « Notifications et autres » ; le zoom tient sur une ligne.
+
+### v214 · MAJ 97 · Des planètes incroyables
+- **Nouveau rendu des planètes** (bloc « v214 », juste avant la carte spatiale) : les mondes 1 à 6 sont de vraies sphères texturées qui tournent.
+  - Textures équirectangulaires 512 × 256 tirées d'un bruit 3D pris sur la sphère (donc sans couture). Chaque monde a sa fonction dans `PLS` : albédo, masque de reflet, lumières de nuit, et nuages pour le Monde 5.
+  - Calcul en tâche de fond par tranches de 6 ms (`plGenStep`), jamais pendant une partie : environ 0,35 s de calcul en tout sur ordinateur, les 6 planètes sont prêtes quelques secondes après le lancement. En attendant, l'ancien rendu (`drawPlanetV1`) s'affiche, puis un fondu de 450 ms passe au nouveau.
+  - Table par taille (`plLut`) : pour chaque pixel du disque, où lire la texture et comment l'éclairer (lumière en haut à gauche, côté nuit, bord d'atmosphère, reflet). L'inclinaison est la même que l'ancien rendu.
+  - `plSphere` compose albédo, reflet, lumières de nuit (villes, lave, veines), pluie de code du Monde 4, nuages qui tournent à leur propre vitesse et atmosphère. Cache `sig` : l'image n'est recalculée que si la rotation a bougé.
+  - Réglages par monde dans `PLD` : atmosphère, vitesse de rotation, anneaux, lune, éclairs.
+- **Par monde** :
+  - M1 : circuits et villes ;
+  - M2 : géante à bandes avec grande tempête et anneaux texturés (`plRingTex`, `plRing2`) ;
+  - M3 : lave pulsée et braises ;
+  - M4 : hologramme (grille, pluie de caractères, balayage, parasites) ;
+  - M5 : océan, nuages en domain warping, cyclone, aurores et éclairs ;
+  - M6 : planète noire à veines roses, anneau et scintillements.
+  - Lunes (`plMoon`) et effets animés (`plFx`).
+- **Trou noir** (`drawBH2`) : disque d'accrétion texturé (`plDiskTex`) avec effet Doppler (`plDop`, 7 bandes), arcs lentillés dessus et dessous, anneau de photons.
+- **Galaxie** (`drawGal2`, `plGalTex`) : bras spiraux de 9 000 étoiles, poussière et bulbe lumineux.
+- **Portail** (`drawGate2`) : tunnel d'anneaux, cadre fin et ∞.
+- **Planètes verrouillées** : cadenas dessiné (`plLock`) partout, aussi dans l'ancien rendu.
+- **Petites tailles** : `spPlanet` utilise le vrai rendu dès 3,5 px de rayon, vue d'ensemble comprise.
+- **Carte et voyage sans emojis** :
+  - pictos au trait, de la couleur du texte : `SPIC` / `spG` (HTML) et `spGl` (canvas), pour lecture, coche, cadenas, chevron, infini et vaisseau ;
+  - carte : fiche (statut, stats, boutons), bouton INVASION, bulle des boucliers, pastille VOYAGE, noms des planètes, entrée du menu (plus de 🪐 ni de 🚀) ;
+  - voyage :
+    - bonus dessinés (`tvPkIco` : tir triple, cadence, bouclier, vie, nova) ;
+    - vaisseau dessiné sur la barre de progression et coche quand le gardien est battu ;
+    - fiche de fin et pause sans emojis, avec une case dorée « RECORD ! » pour un record ;
+    - bouton pause en SVG.
+- **Finitions** :
+  - `spChipAt` : la pastille VOYAGE glisse sur la route pour rester dans la zone libre (jamais sous la frise, la fiche ou le vaisseau). Elle est cachée si la route est trop courte à l'écran ou si la fiche de la planète est déjà ouverte.
+  - Les noms des planètes ne débordent plus sous la fiche, et la bulle des boucliers ne passe plus sous la frise.
+  - Couleurs des nuggets (jaune) et des diamants (bleu) corrigées dans la carte et le voyage.
+  - `achPopNext` attend aussi la fin d'un voyage avant d'afficher un succès.
+  - Aide : « bouton 🪐 au menu » devient « le bandeau « Carte spatiale » du menu ».
+
 ### v213 · MAJ 96 · La carte spatiale se pilote
 - **Nouvelle carte** (bloc « v213 : Carte spatiale pilotable », remplace l'ancienne bande à faire défiler) :
   - le système est en 2D, en unités monde (`SPU` = 470 par UA) : `spLay` fait serpenter les 8 mondes vers le haut, et le portail ∞ est à côté du Monde 2 ;
