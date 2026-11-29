@@ -27,6 +27,21 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v205 · MAJ 88 · nouveaux satellites
+- **Satellites élémentaires redessinés** (`drawESat(g, x, y, t, rot, oa)`) : orientés dans le sens de rotation (anneau inversé : cap = angle − 90°), avec une traînée qui suit l’orbite. Feu : boule de feu (cœur blanc → jaune → orange → rouge), langues de flammes vers l’arrière, traînée de 16 flammes. Poison : goutte (rondeur devant, pointe derrière) brillante, bulles qui remontent dedans, petite tête de mort, gouttelettes derrière. Givre : cristal à 6 branches à facettes qui tourne, éclats de givre. Foudre : orbe blanc-jaune avec arcs qui crépitent. Vampire : orbe de sang qui pulse, croissant sombre, gouttes de sang derrière.
+- **Satellite simple** (`drawDrone2`) : petit satellite aux couleurs du tank, panneaux solaires, antenne qui clignote, traînée. Les aperçus du Garage gardent l’ancien dessin.
+- **Coffre de la salle au trésor (Backrooms)** (`dgChestGive`) : une perk au hasard, puis une relique à choisir (`G.relicT`). Perks au max : la relique seule, comme avant.
+
+### v204 · MAJ 87 · satellites et suprêmes
+- **Satellites sur 6 niveaux** : `drone`, `satF`, `satB`, `satT`, `satV`, `satL` vont jusqu’au niveau 6. Nombre de satellites `esatN(l)` = 1, puis +1 aux niveaux 2, 4 et 6 (4 au max). Les satellites élémentaires gardent leur niveau dans `s.esL` (`esatAdd`, compatible avec les anciennes parties où 1 niveau = 1 satellite) ; la brûlure est plafonnée (niv. 4, 6 s).
+- **Anneau mélangé** (`esatMix`) : les éléments alternent un par un sur l’anneau (givre, poison, vampire, givre…).
+- **Icônes** : les perks de satellites ont un satellite jaune à l’intérieur avec l’élément en petit dans sa couleur (`SATIC`, `icoSat`) ; le badge en couleur de l’élément reste en haut à droite. Badge Saturnus (Satellite, vampire) jaune plein (`.elb.sat`). Le Satellite vampire affiche « · SATELLITES ».
+- **13 suprêmes** : `_sdrone` Constellation, `_ssatF` Zéro absolu, `_ssatB` Soleil noir, `_ssatT` Peste orbitale, `_ssatV` Tempête orbitale, `_ssatL` Seigneur vampire (`s.sSat`, +60 % de dégâts et satellites 20 % plus rapides + effet propre), `_sexec` Bourreau, `_sfrag` Fragmentation, `_sstat` Surtension, `_smia` Nuée mortelle, `_sthun` Jugement, `_sadren` Frénésie, `_smine` Champ de mines.
+- **Plus de niveaux** (3 → 5) : exec, adren, mine, miasma, cmF/cmI/cmP/cmV, dCut, dSumT, dSumA, sumBoom, soul, satDef, dAura (115 % puis 140 %/s).
+- **Saignement** (`bleedFx`) : voile rouge qui pulse, anneau pointillé qui tourne, gouttes qui coulent, marques de sang au-dessus de l’ennemi, flash à chaque tic et gouttes qui tombent.
+- **Voyage** : l’arrivée demande le temps écoulé ET le gardien vaincu (`gWait`, plus de nouvelles vagues pendant ce duel, « 0:00 · BATS LE GARDIEN ! »). Bonus du gardien toujours compris. Cœurs dessinés en vecteur : l’émoji ♥ restait rouge même vide sur iPhone, d’où l’impression que les vies ramassées ne s’ajoutaient pas.
+- **Prestige** : `meta.slv` (rangs Bronze, Argent… des emplacements) remis à zéro ; l’équipement reste. Texte du prestige mis à jour.
+
 ### v203 · MAJ 86 · la carte spatiale
 - **Carte spatiale** (`#space`, `openSpace`) : écran plein écran dans `#stage` (suit la rotation), dessiné sur `#spCv` à partir de la boucle principale (`SPACE_ON` → `spFrame`, le jeu du menu est mis en pause). Les 8 mondes sont des sphères « 3D » minimalistes (`drawPlanet`, projection `sProj` avec inclinaison) : M1 circuit imprimé et impulsions, M2 géante gazeuse à anneaux et éclairs, M3 croûte et fissures de lave, M4 sphère en fil de fer et pluie de caractères (matrice), M5 tempête avec œil de cyclone, M6 nébuleuse bordeaux/violette, M7 trou noir et disque d’accrétion, M8 galaxie spirale. Portail ∞ pour le mode Infini.
 - Routes entre planètes (faite, voyage dispo en pointillés animés, verrouillée), fond étoilé en 3 couches avec parallaxe, nébuleuses aux couleurs des mondes, étoiles filantes, vaisseau néon qui orbite autour du monde choisi. Glisser pour se déplacer (inertie), toucher une planète pour sa fiche : CHOISIR, JOUER, VOYAGER, rejouer le voyage. Portrait : défilement vertical, fiche en bas ; paysage : défilement horizontal, fiche à droite.
