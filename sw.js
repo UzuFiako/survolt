@@ -1,4 +1,6 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v213 (MAJ 96) : carte spatiale pilotable (vaisseau à inertie, autopilote, orbites, boucliers, vue d’ensemble, frise du système, pastilles hors champ, son moteur) + éléments par monde : sang 3, lumière 4, ténèbres 5, incantation 6.
+// v212 (MAJ 95) : boss résistants aux altérations, HUD allégé, infos de niveau réelles, éléments par monde, chance partout, détail nuggets/éliminations, prestige qui garde familiers et châssis, épée 30 % de parade, musiques M4/M5 échangées, pacte/roue sauvés à la reprise.
 // v211 (MAJ 94) : perks les plus forts déplacés vers les mondes 5 à 7, voyage Space Invaders plus long (75 à 150 s).
 // v210 (MAJ 93) : éléments Sang, Lumière, Ténèbres (Dracula, Apollon, Hadès), Dieu suprême à 2 × 8, stat Chance, toutes les musiques au choix.
 // v209 (MAJ 92) : transformation ultime Dieu suprême des éléments (3 perks de chaque élément), APOTHÉOSE.
@@ -15,7 +17,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v211';
+const CACHE = 'survolt-v213';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

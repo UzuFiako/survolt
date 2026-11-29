@@ -27,6 +27,47 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v213 · MAJ 96 · La carte spatiale se pilote
+- **Nouvelle carte** (bloc « v213 : Carte spatiale pilotable », remplace l'ancienne bande à faire défiler) :
+  - le système est en 2D, en unités monde (`SPU` = 470 par UA) : `spLay` fait serpenter les 8 mondes vers le haut, et le portail ∞ est à côté du Monde 2 ;
+  - en paysage, la vue tourne d'un quart de tour (`SP.rot`, `spW2S` / `spS2W`), mais les planètes restent droites.
+- **Vaisseau** (`SP.ship`), 5 modes :
+  - `orbit` : ellipse inclinée définie à l'écran, le vaisseau passe derrière la planète sur la moitié haute ;
+  - `hold` : stationne devant le bouclier d'une planète pas encore atteinte ;
+  - `free` : inertie, dérapage amorti, plafond 960 (turbo ×1,75) ;
+  - `auto` : autopilote avec freinage d'arrivée, qui contourne les autres planètes ;
+  - `launch` : se tourne, charge, plonge dans la planète puis flash → `trvStart`.
+- **Commandes** :
+  - maintien (> 170 ms ou glisser) = piloter vers le doigt ; loin = plein gaz, sur le vaisseau = frein ;
+  - double touche maintenue = turbo ;
+  - toucher = autopilote : planète, point de la frise, pastille hors champ, puce VOYAGE ou point vide ;
+  - pincer / molette = zoom, et tout au bout la vue d'ensemble (`#spOv`) ;
+  - clavier : flèches / ZQSD / WASD, Maj = turbo, O = vue d'ensemble, Entrée = bouton principal de la fiche.
+- **Capture** : lâché lentement près d'une planète, le vaisseau passe en `orbit` (ou en `hold` si elle a un bouclier). Docker choisit le monde (`meta.world`) : l'ancien bouton « CHOISIR » est supprimé.
+- **Boucliers** : rebond, ondulation, bulle « VOYAGE REQUIS / VERROUILLÉ ». `spShatter` les fait éclater au retour d'un voyage réussi (`tvToMap(id, true)`).
+- **Rendu** :
+  - nébuleuses en parallaxe, 3 plans d'étoiles et traînées en vitesse lumière ;
+  - poussière au premier plan ;
+  - traînée en ruban cyan → rose, flamme du moteur, roulis dans les virages ;
+  - sphère d'influence, orbite en pointillés, réticule de cible.
+- **Interface** :
+  - `spDrawRail` : la frise du système et la position du vaisseau ;
+  - `spDrawInd` : pastilles au bord pour la cible, les voyages possibles et les planètes voisines, écartées pour ne pas se chevaucher ;
+  - `spDrawNav` : pilule de l'autopilote ;
+  - son moteur continu (`spEng`, souffle filtré), coupé au voyage, à la fermeture et en arrière-plan.
+- **Éléments par monde** : `EL_W` donne sang 3, lumière 4, ténèbres 5, incantation 6.
+
+### v212 · MAJ 95 · Boss coriaces, HUD plus clair, prestige plus doux
+- **Boss** : `debRes(e)` use les timers d'altération plus vite (boss ×2,2, mini-boss ×1,8, élites ×1,4) et `dk` réduit de 20 % les dégâts d'altération sur les boss (dans `debuffs`).
+- **HUD** : bloc CSS v212 (bonus, puces de transformation et `#pkInfo` plus petits, transformations en ligne). Pendant `#cards`, tout `#hud` est masqué via `:has()`, sauf `#lstat`. La Chance est toujours affichée dans `#lstat`, avec ×lkM.
+- **Cartes (PAFT)** : vraies valeurs pour les nouveaux perks (Sang, Lumière, Ténèbres, Chance, Hémorragie, comètes, Halo, Lances…), taille du cercle de l'Aura démoniaque, durées d'Incendiaire et de Poison (+0,5 s/niveau, appliqué en jeu), Obus explosifs `explK` (45 % + 12 %/niveau). `lkP` affiche les chances × chance.
+- **Éléments par monde** : `EL_W` (après `GODK`) monte le `w` des perks de chaque transformation. Monde 1 : feu, glace, foudre · 2 : poison · 3 : lumière · 4 : ténèbres · 5 : sang · 6 : incantation.
+- **Chance** : roue de boss (`wheelPrize`), Balle sous ballon, Écho, Inferno, parade de l'épée.
+- **XP** : plafond de gemmes au sol 220 → 660.
+- **Fin de partie** : `shAdd` range les ◆ par source (`G.shB`), `G.kB` compte les éliminations par type. `showGoldDetail` / `showKillDetail` s'ouvrent en touchant Nuggets / Éliminations.
+- **Prestige** : familiers et châssis gardés, −1 éveil / −1 étoile, niveau 1. `prExplain` liste tout (avertissement + nouveau bouton « Tout savoir sur le prestige »).
+- **Divers** : épée 30 % de parade (×chance, 100 % avec Balle sous ballon, renommée depuis Balle sous bulle). Musiques M4/M5 échangées (`SONGS.w4` ↔ `SONGS.w5`, mélodies comprises). Pacte (perk) : soin 0,5 % des PV max par tir. `runSnap` garde relique, pacte et roue en attente.
+
 ### v211 · MAJ 94 · Perks cheatés plus tard
 - **Répartition** : le reste est comme avant (répartition d'origine rétablie). Seuls les perks les plus forts reculent d'un bloc après `UPID` (`w`) : Monde 5 (Tempête, Blizzard, Anneau de lames, Dernier souffle), Monde 6 (Trou noir, Météores, Titan, Survolteur), Monde 7 (Vampirisme, Écho, Éclipse, Dash miroir).
 - **Suprêmes** : inchangés, Monde 4.
