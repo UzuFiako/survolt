@@ -1,4 +1,7 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v208 (MAJ 91) : mode HARDCORE, prestige plus exigeant dès le prestige 5, Académie complétée, explication des bonus sous les bonus actifs.
+// v207 (MAJ 90) : SURVOLT (ex-Surcharge), butin des roues gardé si victoire, icônes stables.
+// v206 (MAJ 89) : reprise des Backrooms à la dernière salle terminée.
 // v205 (MAJ 88) : satellites redessinés, coffre des Backrooms = perk + relique.
 // v204 (MAJ 87) : satellites sur 6 niveaux et mélangés, 13 suprêmes, saignement visible, gardien obligatoire, rangs d’emplacement remis à zéro au prestige.
 // v203 (MAJ 86) : carte spatiale, voyages entre les mondes (mini-jeu), Invasion infinie, achat des nuggets manquants.
@@ -9,7 +12,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v205';
+const CACHE = 'survolt-v208';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
