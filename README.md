@@ -27,6 +27,12 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v211 · MAJ 94 · Perks cheatés plus tard
+- **Répartition** : le reste est comme avant (répartition d'origine rétablie). Seuls les perks les plus forts reculent d'un bloc après `UPID` (`w`) : Monde 5 (Tempête, Blizzard, Anneau de lames, Dernier souffle), Monde 6 (Trou noir, Météores, Titan, Survolteur), Monde 7 (Vampirisme, Écho, Éclipse, Dash miroir).
+- **Suprêmes** : inchangés, Monde 4.
+- **Transformations** : toujours atteignables (Hadès dès le Monde 5).
+- **Voyage** : `trvDur` passe de 60-120 s à 75-150 s, textes et traductions à jour.
+
 ### v210 · MAJ 93 · Sang, lumière, ténèbres et chance
 - **Musiques** (`MUSX`, `songOk`, `SONGN`) : Réglages > Son et Almanach proposent toutes les musiques : mondes, Infini, Ma base (base ouverte), Backrooms (1 partie jouée), Gare du Nord (1 duel gagné) et Les Seigneurs (un Seigneur battu). Les verrouillées sont grisées (`.mlock`) ; celle des Seigneurs s'affiche « ??? » sans style ni indice tant qu'elle n'est pas débloquée.
 - **Sang → Dracula** (`TRANS.dracula`) : Siphon, Vampirisme, Satellite vampire, Aura démoniaque, Pacte, Dash tranchant (fait maintenant saigner), Calice de sang + nouveaux Fléau de sang (`elemB`, M3), Hémorragie (`hemo`, M3), Comète de sang (`cmB`, M4), suprêmes Seigneur vampire et Soif de sang (`_sblood`). Transformation : cape de chauve-souris, chauves-souris en orbite, tirs qui font saigner, NUIT DE SANG.
