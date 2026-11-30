@@ -27,6 +27,20 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v216 · MAJ 99 · Satellites suprêmes et défense
+- **Satellites suprêmes** (`drawSupSat`, appelé par `drawSats`) : quand `s.sSat[k]` est vrai (drone, frost, fire, tox, volt, vamp), le satellite devient une sphère noire à liseré violet, avec traînée sombre sur l'orbite, halo rouge et violet qui pulse, arcs rouges qui tournent et 3 éclairs zigzag rouges et violets (parfois un 4e plus long) retirés environ 15 fois par seconde. Le cœur garde une petite lueur de la couleur de l'élément.
+- **Équipement** (`SLVFX`) :
+  - Coque : `−x %` de dégâts reçus, jusqu'à 10 % (`slArm(E, 0.1)`, courbe `1 − e^(−E/900)`) ;
+  - Chenilles : jusqu'à 5 % (`slArm(E, 0.05)`) ;
+  - Amulette : jusqu'à +10 de chance (`slLk`, ajouté à `s.lk`).
+- **Atelier** : nouvelle amélioration `m_lk` « Trèfle à quatre feuilles » (catégorie de la partie, 60 niveaux, +0,25 de chance par niveau, picto trèfle dans `SHOPIC`). À ne pas confondre avec `m_luck` (« Bonne étoile », rareté des cartes).
+- **Invincibilité après un coup** : `INVHIT = 0.9` (avant 0,5 s). `hurt()` pose `P.inv` et `P.hitT`. Pendant `P.hitT`, le tank clignote pour de vrai : une image sur deux environ, il n'est pas dessiné et un cercle pointillé blanc marque sa place. En battle royale et en duel, `P.hitT` est ramené à 0,12 s comme l'invincibilité.
+- **Réglages** :
+  - nouvelle option `tint` « Tirs aux couleurs des éléments » (rubrique En partie, OUI par défaut). Sur NON, `shotTints()` ne renvoie rien ;
+  - chaque réglage qui a une explication reçoit un bouton ⓘ (`.optinfo`, cercle et i en SVG). L'explication est cachée jusqu'au toucher, reste ouverte d'un rendu à l'autre (`optInfo`) et s'ouvre toute seule quand le jeu y écrit (`optObs`).
+- **Son** : `sfx.shell` deux fois moins fréquent (110 ms entre deux) et nettement moins fort.
+- **HUD** : plus de pastille « Dieu suprême » en haut de l'écran (`updTrProg`). Sa progression (éléments à 2 perks sur 8) s'affiche dans les pastilles de la pause dès que 3 éléments sont entamés.
+
 ### v215 · MAJ 98 · Un vrai arbre de talents
 - **Arbre de talents radial** (bloc « v215 : Arbre de talents radial et interactif », remplace l'ancienne feuille à grilles ; `openTal` ouvre maintenant `talOpenS`) :
   - écran plein (`#talS`, créé au premier passage par `talBuild`) avec un canvas, la barre du haut (points libres, aide), les 4 puces de branches et la fiche du talent ;
