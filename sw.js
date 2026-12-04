@@ -1,4 +1,7 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v219 (MAJ 102) : Almanach > Éléments (fiches animées), 8 stuffs élémentaires (Orage, Brasier, Givre, Venin, Carmin, Nécromant, Aurore, Néant), vol de vie du Prédateur, Furtif qui booste le Survolt, skins Chroma, coffres : passer / ouverture rapide / tout ouvrir, tuto de l’arbre de talents, récap des nouveautés, décors des Mondes 2 et 5.
+// v218 (MAJ 101) : tempêtes élémentaires (Blizzard à 5 niveaux + 7 nouvelles tempêtes légendaires et leurs suprêmes), chances affichées avec la chance, suprêmes au look noir/rouge/violet, réglages « Apparence du tank », roue de fin attendue, lune orbitale derrière le tank, emojis retirés du jeu.
+// v217 (MAJ 100) : trois améliorations du Survolt à l’atelier (Décharge lourde : dégâts pendant le Survolt, Amplificateur d’onde : rayon de l’onde, Surrégime : cadence pendant le Survolt), 100 niveaux chacune.
 // v216 (MAJ 99) : satellites suprêmes noirs à éclairs rouges et violets, défense sur Coque/Chenilles, chance sur l’Amulette et Trèfle à l’atelier, 0,9 s d’invincibilité (clignotement) après un coup, tirs colorés en option, ⓘ d’explication sur chaque réglage, obus plus discrets, pastille Dieu suprême déplacée dans la pause.
 // v215 (MAJ 98) : vrai arbre de talents radial et interactif, tirs aux couleurs des éléments (calques superposés), perks d’élément en couleur, épée plus lente et plus lourde (parade 50 %), réglages son mieux rangés.
 // v214 (MAJ 97) : planètes redessinées (vraies sphères texturées qui tournent, jour/nuit, nuages, anneaux, trou noir, galaxie, portail) + carte et voyage sans emojis (pictos au trait).
@@ -20,7 +23,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v216';
+const CACHE = 'survolt-v219';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
