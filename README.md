@@ -27,6 +27,17 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v223 · MAJ 105 · Androïdes et Guts
+- **Seigneur des androïdes** (`TRANS.andro`, `bt` = libellé court du bouton Survolt) : `ids` = les 6 drones (`drEsc`, `drFire`, `drIce`, `drTox`, `drVolt`, `drBomb`). Bonus : drones +2 niveaux (`s.cmp`), `sumK` ×1,8, `s.andro` (dans `compList` : 2 androïdes d'élite `axesc`/`axvolt` et tous les drones 35 % plus rapides), +20 % PV, +10 % vitesse. Survolt : PROTOCOLE OMÉGA (`G.trFx.ds`, 12 drones qui orbitent et tirent, puis plongent et explosent à la fin). Aura : anneau hexagonal holographique et visière.
+- **Guts** (`TRANS.guts`) : `ids` vide (pour ne pas colorer les perks communs), `grp` = 6 groupes « l'un ou l'autre » (Calibre · Plaques d'acier ou Bouclier · Réparation · Propulseurs · Coup critique, Exécuteur, Point faible ou Bourreau · Blindage) et `cond` = `gutsSword()` (épée Mythique ou mieux équipée). `transCount` gère `grp`/`cond`. Bonus : dégâts ×1,6, lame ×1,6 (`bsize`, `range`, `swR` 6), +35 % PV, −20 % dégâts reçus, 6 % de vol de vie, critiques +0,6, cadence +20 %, `berserk`. Survolt : FURIE DU BERSERKER (5 s intouchable, lame géante qui tourne, coup final avec fissures). Aura : flammes rouges, plaques à pointes, lame dans le dos.
+- `perkEl` ignore `andro` et `guts` (pas de couleur d'élément) ; `TRIC` / `TR_IC` ont leurs icônes ; la pause (`pTrans`) et l'Almanach les listent.
+
+### v222 · MAJ 104 · Almanach interactif
+- **Fiche sous la case** (tous les onglets sauf Éléments, qui a déjà la sienne) : `renderAlm` remet `.almtop` à sa place avant de redessiner, puis `almPlace` l'insère après la dernière case de la ligne de la case choisie (`button.sel` / `button.foc`), avec la flèche (`--ax`) et la couleur de la case (`--ac`). `almNav` (flèches `.almnb`, ou glisser à gauche / à droite) clique la case voisine ; `.almpos` affiche la position. Sans sélection, `.almtop` est caché (`.idle`). Les règles génériques `.almgrid button / canvas / .it / .cls` ont `:not(:where(.almtop *))` pour ne pas toucher l'intérieur de la fiche (même spécificité qu'avant).
+- **Perks** : pastilles Monde / Niveaux / Élément / Suprême sous la description.
+- **Musique** : `musTick` ne programme plus jamais une note dans le passé (avant, avec un retard de moins de 0,1 s, l'attaque sautait d'un coup : les « clics »), avance de 0,4 s ; attaque minimale de 6 ms (`mNote`, `mGtr`) ; montée de 1,5 à 2 ms sur les percussions de bruit ; basse du Monde 2 adoucie (0,072, coupure 650 Hz).
+- **Chrono** : la v221 (reprise après un perk hors chrono) est annulée, on revient au comportement de la v220.
+
 ### v220 · MAJ 103 · Toute la puissance
 - **Puissance** (`totalPowRaw`) = stats (`powerRaw`) + familier (`petPow`) + châssis (`clsPow`) + améliorations (`upgPow`).
   - `powerRaw` compte maintenant aussi la défense (`armor` × 900, plafond 60 %), le vol de vie (`vamp` × 2 500), les dégâts critiques (`(critMul − 2)` × 160) et la chance (`lk` × 1,5).

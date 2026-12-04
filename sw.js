@@ -1,4 +1,6 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v223 (MAJ 105) : transformations Seigneur des androïdes (6 drones, PROTOCOLE OMÉGA) et Guts (épée Mythique + 6 groupes de perks, FURIE DU BERSERKER).
+// v222 (MAJ 104) : Almanach interactif sur tous les onglets (fiche sous la case, précédent/suivant, glisser), musiques sans clics, retour du chrono de la v220.
 // v220 (MAJ 103) : toutes les améliorations rapportent de la puissance (atelier, talents, runes, base, défense, vol de vie, critiques, chance), menu Puissance en volets, transformations dans la pause et pastille Dieu suprême en jeu, chrono figé pendant le choix des perks, diams gagnés ×0,6, décors de tous les mondes refaits.
 // v219 (MAJ 102) : Almanach > Éléments (fiches animées), 8 stuffs élémentaires (Orage, Brasier, Givre, Venin, Carmin, Nécromant, Aurore, Néant), vol de vie du Prédateur, Furtif qui booste le Survolt, skins Chroma, coffres : passer / ouverture rapide / tout ouvrir, tuto de l’arbre de talents, récap des nouveautés, décors des Mondes 2 et 5.
 // v218 (MAJ 101) : tempêtes élémentaires (Blizzard à 5 niveaux + 7 nouvelles tempêtes légendaires et leurs suprêmes), chances affichées avec la chance, suprêmes au look noir/rouge/violet, réglages « Apparence du tank », roue de fin attendue, lune orbitale derrière le tank, emojis retirés du jeu.
@@ -24,7 +26,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v220';
+const CACHE = 'survolt-v223';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
