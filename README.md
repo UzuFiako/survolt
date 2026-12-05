@@ -27,6 +27,18 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v224 · MAJ 106 · Emblèmes et confort
+- **Invincibilité** : `INVHIT` 0,9 → 0,55 s. Dans `hurt`, `G.combo = 0; shake; vib; sfx.hurt()` étaient passés dans le commentaire en v216 : ils sont rétablis.
+- **Compteurs de transformation** : `#trProg` sort de `.hudl` et devient `.trdock` (bas de l'écran, centré). Nouveaux emblèmes SVG `trEmb(k)` (`TR_GLY` : médaillon dégradé + motif par transformation), aussi dans la pause (`pTrans`).
+- **Guts** : le groupe `['regen']` devient `['mt_berserk', 'mt_rage']`.
+- **Pause** : `.screen.dim .phead::after` (ligne de 1 px) se plaçait au milieu de l'écran car l'en-tête de la pause est en `position:static` → masqué dans `#pause`.
+- **Cartes de perks** : `.almbd` (livre gris + NEW si `meta.alm['p:'+id]` absent, coche verte sinon).
+- **Bandeau NOUVEAU** : bouton, `newGo` ouvre le volet (`lookOpen`, `focusSk/Ac/Bul`) et fait défiler jusqu'à la case (`.nflash`).
+- **Chroma** : `tintCtx` expose `__raw`/`__H` ; `TK_FR` garde le contexte teinté (l'avant de l'anneau/disque était jeté car `F.g !== g`) ; `divWings` et `pfxDot/pfxSD/pfxRayAt` teintent leurs sprites.
+- **Adrénaline** : `#hud .bchip` (4 colonnes) écrasait `.bchip.pchip` (3 colonnes) → la barre avait 0 px. Durée max calculée selon le niveau.
+- **Almanach** : `#almAll` / `almClaimAll` (tout marquer vu + tous les diams).
+- **Garage** : « Niveaux des emplacements » au début de `.invwrap` ; en paysage, hauteur basée sur `--sh` (hauteur réelle du stage) au lieu de `100dvh`.
+
 ### v223 · MAJ 105 · Androïdes et Guts
 - **Seigneur des androïdes** (`TRANS.andro`, `bt` = libellé court du bouton Survolt) : `ids` = les 6 drones (`drEsc`, `drFire`, `drIce`, `drTox`, `drVolt`, `drBomb`). Bonus : drones +2 niveaux (`s.cmp`), `sumK` ×1,8, `s.andro` (dans `compList` : 2 androïdes d'élite `axesc`/`axvolt` et tous les drones 35 % plus rapides), +20 % PV, +10 % vitesse. Survolt : PROTOCOLE OMÉGA (`G.trFx.ds`, 12 drones qui orbitent et tirent, puis plongent et explosent à la fin). Aura : anneau hexagonal holographique et visière.
 - **Guts** (`TRANS.guts`) : `ids` vide (pour ne pas colorer les perks communs), `grp` = 6 groupes « l'un ou l'autre » (Calibre · Plaques d'acier ou Bouclier · Réparation · Propulseurs · Coup critique, Exécuteur, Point faible ou Bourreau · Blindage) et `cond` = `gutsSword()` (épée Mythique ou mieux équipée). `transCount` gère `grp`/`cond`. Bonus : dégâts ×1,6, lame ×1,6 (`bsize`, `range`, `swR` 6), +35 % PV, −20 % dégâts reçus, 6 % de vol de vie, critiques +0,6, cadence +20 %, `berserk`. Survolt : FURIE DU BERSERKER (5 s intouchable, lame géante qui tourne, coup final avec fissures). Aura : flammes rouges, plaques à pointes, lame dans le dos.
