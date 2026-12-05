@@ -1,4 +1,6 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v233 (MAJ 114) : musique des boss des Backrooms et de la roulette réparée (décodage de secours si le premier ne répond pas, nouvel essai après un échec, la musique habituelle continue si le MP3 ne peut pas jouer) ; une page HTML renvoyée à la place d’un MP3 n’est plus gardée en cache (cache musiques v2).
+// v232 (MAJ 113) : Ma base réparée avec une petite interface (plus rien ne sort de l’écran, volets visibles en portrait et paysage, barre d’aménagement compacte) ; ton vrai tank partout (skin, teinte Chroma, accessoire) dans les cartes d’atouts, la photo de profil, le Garage, l’almanach, le tuto et la base ; l’évolution du châssis coupée disparaît aussi des aperçus.
 // v231 (MAJ 112) : Ma base en plein écran (carte qu’on fait glisser, icônes sur les côtés, actions du bâtiment en bas, volet de détails), bâtiments redessinés, jour/nuit, notifications de la base ; évolution de niveau 2 Singularité (Saturnus + Seigneur des androïdes), Saturnus à 70 %, transformations plus claires (cartes, skin gardé, HUD, fiches dans la pause) ; le Hurleur refait en horreur ; économie d’énergie et interface MINI ; garage plein écran avec petite interface, chance sur la Coque, garage animé.
 // v230 (MAJ 111) : musiques des boss des Backrooms et de la roulette (Signal perdu, Dernière sauvegarde) et des 3 Seigneurs (Cartouche maudite), en boucle normal/reverse ; salles secrètes (5 salles) ouvertes par les explosions ; roulette et trésor toujours en cul-de-sac ; la mine du dash casse les murs de déco. Les musiques ont leur propre cache, gardé d’une version à l’autre.
 // v229 (MAJ 110) : boss Reine astrale et Basilic, mini-boss Faucheuse, Méduse et Fournaise, horreurs des Backrooms (le Souriant, l’Innommable) avec jumpscares, attaques venin/feu et 12 nouveaux patterns, boss +25 % de PV.
@@ -34,8 +36,8 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v231';
-const MUS = 'survolt-music-v1';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change
+const CACHE = 'survolt-v233';
+const MUS = 'survolt-music-v2';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE && n !== MUS).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
@@ -44,7 +46,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);   // le classement en ligne n'est jamais mis en cache
   if (u.origin !== location.origin && !/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return;
   if (/\.mp3$/.test(u.pathname)) {   // v230 : musiques (dossier musiques/ ou à côté du jeu) : d'abord leur cache (elles ne changent pas), sinon le réseau puis on les garde
-    e.respondWith(caches.open(MUS).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => { if (r.status === 200) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open(MUS).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => { if (r.status === 200 && !/text\/html/i.test(r.headers.get('content-type') || '')) c.put(req, r.clone()); return r; }))));
     return;
   }
   const page = req.mode === 'navigate' || /\.html$/.test(u.pathname);
