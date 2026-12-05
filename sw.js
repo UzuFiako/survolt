@@ -1,4 +1,6 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v235 (MAJ 116) : boss des Backrooms −10 % de dégâts (rien d’autre ne change).
+// v234 (MAJ 115) : voix des boss synthétisées (aucun fichier) : les 5 boss des Backrooms (hurlements, ricanements, gémissements étouffés, voix robotique, gargouillis) et les 3 Seigneurs (gorges multiples, chœur, rire grave, chuchotements, respiration, dernier cri), avec panoramique et réverbe ; réglage Voix des boss.
 // v233 (MAJ 114) : musique des boss des Backrooms et de la roulette réparée (décodage de secours si le premier ne répond pas, nouvel essai après un échec, la musique habituelle continue si le MP3 ne peut pas jouer) ; une page HTML renvoyée à la place d’un MP3 n’est plus gardée en cache (cache musiques v2).
 // v232 (MAJ 113) : Ma base réparée avec une petite interface (plus rien ne sort de l’écran, volets visibles en portrait et paysage, barre d’aménagement compacte) ; ton vrai tank partout (skin, teinte Chroma, accessoire) dans les cartes d’atouts, la photo de profil, le Garage, l’almanach, le tuto et la base ; l’évolution du châssis coupée disparaît aussi des aperçus.
 // v231 (MAJ 112) : Ma base en plein écran (carte qu’on fait glisser, icônes sur les côtés, actions du bâtiment en bas, volet de détails), bâtiments redessinés, jour/nuit, notifications de la base ; évolution de niveau 2 Singularité (Saturnus + Seigneur des androïdes), Saturnus à 70 %, transformations plus claires (cartes, skin gardé, HUD, fiches dans la pause) ; le Hurleur refait en horreur ; économie d’énergie et interface MINI ; garage plein écran avec petite interface, chance sur la Coque, garage animé.
@@ -36,7 +38,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v233';
+const CACHE = 'survolt-v235';
 const MUS = 'survolt-music-v2';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
