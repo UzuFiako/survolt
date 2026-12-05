@@ -27,6 +27,34 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v229 · MAJ 110 · Nouveaux boss et horreurs
+- **Boss** (`BOSS[14..17]`) : `LA REINE ASTRALE` (Monde 4, `BHOME`), `LE BASILIC` (Monde 6), et deux horreurs des Backrooms `LE SOURIANT` (`horror: 1`) et `L’INNOMMABLE` (`horror: 2`). Ces deux-là gardent les étages 2 et 3 de chaque zone des Backrooms (`G.dgHB`, ordre au hasard). La Singularité reste le boss final du Monde 8. Mode Infini : les deux nouveaux boss entrent dans la liste.
+- **Mini-boss** (`MINIB[14..16]`) : `FAUCHEUSE`, `MÉDUSE`, `FOURNAISE`.
+- **Dessins** : `BLOOK` (dégradés, lueurs, animations) ; horreurs dessinées par `horrorDraw` (`smilerDraw`, `namelessDraw`, `smileFace`, `namelessHead`), visibles dans le noir via `horrorLum` (dans `dgDark`), sans la silhouette `dgCreep`.
+- **Nouveaux patterns** dans `bossAI` : `petals`, `helix`, `starfall`, `scythe`, `cage`, `pulse`, `venom` (globes en cloche → `toxBoom` → flaque `epool` de type `tox`), `fireballs` (`e.fbs` en orbite puis tirs guidés → `fireBoom` → flaque de feu), et pour les horreurs `stalk` (disparition + réapparition derrière toi), `hands` (hazards `hand` avec `boneHand`), `grin`, `lunge` (lumières coupées, ruée, `jumpscare()`). File d'effets différés `e.q`. Variantes ajoutées aux anciens boss et mini-boss.
+- **Tirs** : `eb2()` (options `turn`, `acc`, `wait`, `air`, `boom`, `fx`) ; `fxBullet()` dessine `fire`, `tox`, `drop`, `star`. Flaques des boss = zones `ep` (dégâts toutes les 0,55 s, `epDraw`).
+- **Jumpscare** : canvas `#jsCv` au-dessus du HUD, 0,95 s, cri + secousse ; option `meta.opt.js` (Réglages > Jumpscares, gardée par `merge`).
+- **PV** : boss ×1,25, mini-boss ×1,15 (dégâts inchangés).
+
+### v228 · MAJ 109 · Butin et Almanach
+- **Défaite** (fin de partie sans victoire ni abandon, hors démo/Backrooms/multi) : `G.drops`, `G.runes`, `G.chDrops` réduits au meilleur de chaque (`G.lossCut` = nombre perdu, affiché dans `#oLoot`).
+- **Flaques bonus** : `toxp` 150 → 270, `lavap` 140 → 260, `icep` 175 → 300.
+- **Cartes de perks** : `.almwd` « MONDE n » (`perkW(u)` > 1) ; « Apparaît à partir du Monde 6 » retiré du texte d'Onde de recul.
+- **Almanach** : `almF.psort` ('' = monde, 'typ', 'el') regroupe les perks (`t_atk/def/mob/spe/dr/sat/sup`, `e_<transfo>`, `e_none`) ; `almClaimAll` et `almAllUi` filtrent avec `almInTab(k, almTab)`.
+- **Bandeau NOUVEAU** : placé après `.phead` ; `newGo` sur le profil ouvre « Personnalisation » et le sous-volet (`bd`, `bg`, `fx`, `tt`, `av`) avant de chercher la case.
+
+### v227 · MAJ 108 · Perks qui s'attirent
+- `rollCards` : avant les perks déjà pris, pour chaque transformation (hors Dieu suprême, hors celle déjà active, hors défis) avec `nh = transCount(k)` entre 1 et 5, tirage à `(nh + 1) %` ; en cas de succès, une carte du groupe (`ids`, ou groupes encore vides de `grp` pour Guts) est ajoutée, en priorité un perk pas encore pris. N'importe quelle rareté, dans la limite de `cap`.
+
+### v226 · MAJ 107 (suite)
+- Pause (`pTrans`) : deux grilles, « Éléments » (+ Dieu suprême) puis « Autres transformations » (`.ptrsub`).
+- `updTrProg` : plus de `L.splice(4)`, toutes les transformations commencées s'affichent. Classe `.few` (≤ 4) pour garder les noms ; au-delà, nom caché (sauf 5/6 et Dieu suprême), et le dock passe sur 2 lignes (`wrap-reverse`), en paysage limité à 40 % de large entre le stick et le DASH.
+
+### v225 · MAJ 107 · Garage en paysage
+- `#eqSlotsW` (titre + `#eqSlots`) est déplacé par `eqSlotsPlace()` : fin de `.eqwrap` en paysage, début de `.invwrap` en portrait (appelé dans `renderGarage` et au changement d'orientation).
+- Paysage, onglet Équipement : le panneau fait exactement `--sh - --it` de haut (`:has(#gEq:not([hidden]))`), `#gEq` prend le reste, les deux colonnes défilent seules (plus de `sticky`, plus de défilement global qui laissait un vide en bas).
+- `SLVFX` : la chance (`slLk`) passe de l'Amulette aux Chenilles.
+
 ### v224 · MAJ 106 · Emblèmes et confort
 - **Invincibilité** : `INVHIT` 0,9 → 0,55 s. Dans `hurt`, `G.combo = 0; shake; vib; sfx.hurt()` étaient passés dans le commentaire en v216 : ils sont rétablis.
 - **Compteurs de transformation** : `#trProg` sort de `.hudl` et devient `.trdock` (bas de l'écran, centré). Nouveaux emblèmes SVG `trEmb(k)` (`TR_GLY` : médaillon dégradé + motif par transformation), aussi dans la pause (`pTrans`).

@@ -1,4 +1,9 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v229 (MAJ 110) : boss Reine astrale et Basilic, mini-boss Faucheuse, Méduse et Fournaise, horreurs des Backrooms (le Souriant, l’Innommable) avec jumpscares, attaques venin/feu et 12 nouveaux patterns, boss +25 % de PV.
+// v228 (MAJ 109) : butin limité en cas de défaite, flaques bonus plus grandes, monde de déblocage sur les cartes de perks, perks de l’Almanach rangés par monde/type/élément, Tout récupérer par onglet, bandeau Nouveau du profil réparé.
+// v227 (MAJ 108) : chaque perk d’un élément/transformation augmente la chance d’en voir un autre du même groupe (+2 %, +3 %, +4 %…).
+// v226 (MAJ 107) : tous les compteurs de transformation en bas (plus de limite à 4, Seigneur des androïdes visible).
+// v225 (MAJ 107) : niveaux des emplacements en bas de la colonne de gauche en paysage, équipement plein écran (colonnes qui défilent seules), chance des emplacements déplacée de l’Amulette aux Chenilles.
 // v224 (MAJ 106) : compteurs de transformation en bas avec nouveaux emblèmes, pastille Almanach sur les perks, Tout récupérer dans l’Almanach, invincibilité 0,55 s, Guts avec Berserker/Dernier souffle, bandeau Nouveau cliquable, Chroma réparés, barre d’Adrénaline, emplacements au-dessus de l’inventaire, trait jaune de la pause retiré.
 // v223 (MAJ 105) : transformations Seigneur des androïdes (6 drones, PROTOCOLE OMÉGA) et Guts (épée Mythique + 6 groupes de perks, FURIE DU BERSERKER).
 // v222 (MAJ 104) : Almanach interactif sur tous les onglets (fiche sous la case, précédent/suivant, glisser), musiques sans clics, retour du chrono de la v220.
@@ -27,7 +32,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v224';
+const CACHE = 'survolt-v229';
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
