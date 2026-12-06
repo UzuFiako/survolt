@@ -1,4 +1,5 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v239 (MAJ 120) : musiques des Backrooms : alternance Dernière sauvegarde / Signal perdu, un seul morceau en mémoire, décodage 24 kHz, erreurs par morceau, cache des musiques vidé (music-v3)
 // v238 (MAJ 119) : évolutions retravaillées (traînées, auras, Survolts), synergies d’éléments, drones évolués, barrières améliorables, pause sur l’écran des cartes, musiques des Backrooms aléatoires et en boucle
 // v237 (MAJ 118) : raids sur Ma base (horde toutes les 25 min, Tour d’archers, Caserne, familiers, barrières, bâtiments cassés et réparations, cagnotte, interrupteur) ; bâtiments qui évoluent dès le niveau 1 (cabane, trou de mine…) ; décos redessinées en relief (+12 %) ; carte élargie à 3000 × 1400.
 // v236 (MAJ 117) : skin de balle sur toutes les armes (rail, laser, Tesla, flammes, roquettes, disque, épée) + aura de rareté de l’épée ; effets des éléments lisibles (flammes, poison, givre, glace, icônes) ; rubrique Animations et effets (gemmes, éléments, décor des mondes, armes, aura) coupée par l’économie d’énergie ; Ma base : zoom qui ne glisse plus, vue d’ensemble ; bulle d’équipement au Garage en portrait ; classement sur ton monde ; Phaseurs singuliers réparés.
@@ -41,8 +42,8 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v238';
-const MUS = 'survolt-music-v2';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
+const CACHE = 'survolt-v239';
+const MUS = 'survolt-music-v3';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE && n !== MUS).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

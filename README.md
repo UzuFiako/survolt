@@ -27,6 +27,13 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v239 · MAJ 120 · Musiques des Backrooms
+- `bkmPick()` alterne strictement les morceaux de `BKM_DG` (Dernière sauvegarde en premier) ; `bkmEnc()` prend `BKM.pre`, puis prépare l'autre. Un morceau n'est sauté que s'il a échoué 3 fois (`bkmBad`).
+- `bkmLoad` : un seul morceau en mémoire (plus de préchargement en double), erreurs et attente par morceau (`BKM.errK`, `BKM.retK`) au lieu d'un compteur global, toast qui nomme le morceau et le fichier après 3 échecs (`BKM_NM`).
+- `bkmTick` : le morceau ne démarre que quand la normale ET l'inversée sont chargées (sauf si l'inversée a échoué 3 fois), donc l'inversée passe toujours juste après la normale.
+- `bkmDecode` : décodage hors ligne en 24 kHz (au lieu de 32 kHz).
+- `sw.js` : cache des musiques `survolt-music-v3` (les MP3 gardés sont retéléchargés une fois).
+
 ### v238 · MAJ 119 · Évolutions retravaillées et synergies
 - **Évolutions** (`TRV`, `trvTick`, `trvAuraTick`, `trvUlt`, `trvFloor`, `trvAura`, `trvTop`) : Lucifer, Zeus, Roi des rats, Thrym et Shinigami laissent une traînée (`G.trl` : lave, foudre, venin, givre, âmes ; sprites pré-rendus `trvSpr`, 4 variantes chacun), ont une aura qui frappe toute seule, et des Survolts plus longs (Lucifer 7 s : anneau de feu + comètes visibles qui laissent des flaques de lave ; Zeus 6 s : cage de 6 piliers ; Rat 6 s : cyclone toxique ; Thrym 6 s : blizzard et pics de glace ; Shinigami 4,5 s : faux + nuée d'âmes). Stats revues (`TRANS[k].f`). `TR_HP` = ×1,4 PV max à la première évolution de la partie (une seule fois, aussi à la reprise d'une partie).
 - **Synergies d'éléments** (`elemSyn`, appelé dans `debuffs`) : `e.syn` = tox (feu+poison, flammes vertes ×1,7, propage le poison), plas (feu+électrique, flammes jaunes qui sautent d'ennemi en ennemi), steam, supra, acid (vulnérable), boil, ecl, gtox. Électrisé = `e.zpT` posé par `dmgEnemy` quand la couleur est `C.volt` (pas pour les balles : `NOZAP`) et par l'arc électrique. `stFlame(lava, syn)` a des flammes vertes et jaunes.
