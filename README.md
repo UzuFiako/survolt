@@ -27,7 +27,11 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
-### v239 · MAJ 120 · Musiques des Backrooms
+### v239 · MAJ 120 · Musiques des Backrooms, nouveaux satellites et drones
+- Satellites élémentaires `lum`, `dark`, `ghost` (perks `satLum`, `satDk`, `satGh` ; suprêmes `_ssatLum` Couronne solaire, `_ssatDk` Éclipse orbitale, `_ssatGh` Procession spectrale) : effets dans `satTick` (dazzle, curseAdd + darkProc, vulnT + âme qui saute), dessin `drawESat3`, suprêmes dans `drawSupSat2`.
+- Drones `lum`, `dark`, `ghost` (`drLum`, `drDk`, `drGh`, max 10) : effets `dazzle`, `curse`, `phase` dans les tirs de drones.
+- Ajoutés aux `ids` d'Apollon, Hadès, Shinigami, Saturnus et du Seigneur des androïdes.
+- `INVHIT` = 1 s.
 - `bkmPick()` alterne strictement les morceaux de `BKM_DG` (Dernière sauvegarde en premier) ; `bkmEnc()` prend `BKM.pre`, puis prépare l'autre. Un morceau n'est sauté que s'il a échoué 3 fois (`bkmBad`).
 - `bkmLoad` : un seul morceau en mémoire (plus de préchargement en double), erreurs et attente par morceau (`BKM.errK`, `BKM.retK`) au lieu d'un compteur global, toast qui nomme le morceau et le fichier après 3 échecs (`BKM_NM`).
 - `bkmTick` : le morceau ne démarre que quand la normale ET l'inversée sont chargées (sauf si l'inversée a échoué 3 fois), donc l'inversée passe toujours juste après la normale.
