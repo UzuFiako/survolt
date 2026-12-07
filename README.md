@@ -27,6 +27,33 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v241 · MAJ 122 · Synergies totales, Elagabal et Hermès
+- **Synergies** (`elemSyn`) : l'altération de chaque élément est un bit (feu 1, glace 2, poison 4, foudre 8, sang 16, lumière 32, ténèbres 64, incantation 128 via `hntT`, mis par les dégâts `#c58bff`/`#d6ccff`) ; le masque complet d'un ennemi est sa synergie (`e.synM`, `e.syn = SYLEG[m] || 'y' + m`). Les 8 duos d'origine gardent leur effet ; les 239 autres passent par `synProc` (un effet par élément, combos de paires `SYTW`, onde de fusion dès 4 éléments, puissance `synPow(n)`, recharge `synCd(n)`) et `synMul` (bonus brûlure, poison, saignement).
+- **Noms** : `SYD` (28 duos), `SYT` (56 trios), `SYEPI` (tétrades = trio + élément le plus haut), pentacles = trio × duo, hexagrammes = trio × trio, `SY7` (septagrammes, par élément manquant), octogramme Fusion primordiale ; `synName(m)`, `SYTIER`, `SYALL` (247, triées).
+- **Visuels** : `synDraw` (orbes des éléments, sceau, anneau runique dès 4), effet `G.fx2` `syn` au déclenchement, texte et bannière à la première découverte (`synSeen` : `meta.alm['y:' + m]`, +1 diam dans l'almanach).
+- **Almanach** : onglet `syn` (`renderAlmSyn`, `synSvg`, `synDet`, `synDesc`), filtres par taille et par élément, compté dans le total.
+- **Elagabal** (`TRANS.elaga`, `need: 8`, `lv2`, `div`) : les 8 météorites (`meteor`, `cmF`…`cmD`), même déjà transformé (`trHad` évite de reprendre une évolution). Bonus `s.metK`/`s.metCd`, fragments qui tournent (`evoTick2`, `elaRock`). Survolt `evoSpecial2`/`evoUlt2`/`evoTop2`/`elaFloor` : météorite géante de rayon `hypot(W, H) / 2 / (SC0 × 0,5)`, impact, cratère où les 8 éléments tournent en fusion, pluie de météores en cloche.
+- **Hermès** (`TRANS.hermes`) : 6 perks de dash parmi 11 ; `hermesDash()` dans `dash()`, ailes et échos (`hermWings`, `P.hHist`), Survolt avec 3 échos d'or et traînées qui explosent.
+- `trNeed(k)` remplace `TRN` partout où une évolution affiche sa progression.
+- **Cinématique d'évolution** `trCine(k)` (DOM `#trCine` : rayons, onde, emblème, nom) pour toutes les évolutions.
+- Planche des 411 icônes du jeu publiée à part (artifact « Icônes de Survolt »).
+
+### v240 · MAJ 121 · Villages, raids et récompenses
+- **Menus de récompenses refaits** : `renderQuests()` → `renderLogin`, `renderQList(body, w)`, `renderPass(body)` ; héros animés (`rqhero`, flamme de série `rqFlame`, anneau `rqRing`), coffres dessinés par rareté (`rqChest`), récompenses en pastilles (`rwTiles`) ou en grand (`rqOne`), confettis (`rqConfetti`), comptes à rebours en direct (`[data-end]`, `rqTick`, `rqTimer`). Carte du jour qui se retourne quand on réclame, paliers d'étoiles alignés sur la piste (coffre qui s'agite quand il est prêt, détail au toucher s'il est verrouillé), passe en piste défilante gratuit/premium avec « tout récupérer ». CSS préfixé `rq`.
+- **Connexion** : `loginRw(i)` : le jour 30 donne le châssis seulement le premier mois (`meta.login.c` compte les mois finis), ensuite un coffre Légendaire + 46 diams + 2 800 nuggets.
+- **Tournoi de la semaine** : `wkCdBox()` (compte à rebours en direct `#wkCd`), badges `tierBadge(k, z)` (médailles 1/2/3, insignes `br`, `fe`, `pa`) dans les lots et le classement.
+- **Ma base** :
+  - raids toutes les 5 à 15 min (`rdiNext()`), monstres redessinés (`drawMonster` : gobelin, brute, porteur de bombe, chef), +30 % de monstres et +15 % de butin par village de prestige (`vtTier()`) ;
+  - 2e exemplaire de chaque bâtiment sauf le QG dans les villages de prestige (`BDUPK`, `BASEB[k+'2'].dup`, `bK(id)`, `bIds()`, `dupOn()`), production additionnée, 2e tour d'archers et 2e caserne dans les raids ;
+  - style par village (`VSTY`, `vsOn`/`vsOff` : couleurs des bâtiments et décos transformées, accents de toit `vsRoofTop`) ;
+  - cartes refaites (`terrPre`, `terrSynth`), barricades (`drawWall`) et routes pavées (`baseRoads`, `roadPat`) ;
+  - routes aimantées à la route la plus proche (`baseRoadNet()`, cache `BROADP`) ;
+  - pendant un glisser, le panneau d'aménagement se cache (`#base.bdrag`) et la carte défile au bord.
+- **Saturnus** : les suprêmes de tous les satellites (`_ssatF` … `_ssatGh`) sont dans ses `ids`.
+- **Son** : `audioSleep()` coupe tout (master, musique, `BKM.g`, réverb) et suspend l'audio dès que l'app passe en arrière-plan (`visibilitychange`, `pagehide`, `freeze`, `blur`) ; `audioWake()` repart sur un contexte neuf.
+- **Cartes en portrait** : avec l'ATH mini, `#lstat` est masqué pendant le choix et les stats passent en pastilles (`#cStat`, `cStatFill()`).
+- **Icônes** : plus aucun emoji (`emojiFix` retire ceux qui n'ont pas d'icône, aussi sur le canvas), icônes refaites (Saturne `orbit`, trèfle, galaxie…), glyphe `ghost`, icônes des satellites `satLum`/`satDk`/`satGh` (`SATIC`) et drones `drLum`/`drDk`/`drGh` (`PIC2`).
+
 ### v239 · MAJ 120 · Musiques des Backrooms, nouveaux satellites et drones
 - Satellites élémentaires `lum`, `dark`, `ghost` (perks `satLum`, `satDk`, `satGh` ; suprêmes `_ssatLum` Couronne solaire, `_ssatDk` Éclipse orbitale, `_ssatGh` Procession spectrale) : effets dans `satTick` (dazzle, curseAdd + darkProc, vulnT + âme qui saute), dessin `drawESat3`, suprêmes dans `drawSupSat2`.
 - Drones `lum`, `dark`, `ghost` (`drLum`, `drDk`, `drGh`, max 10) : effets `dazzle`, `curse`, `phase` dans les tirs de drones.
