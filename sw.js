@@ -1,4 +1,5 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v245 (MAJ 123) : les pages sont toujours redemandées au serveur (cache: 'no-store'), sans passer par le cache du navigateur : un correctif arrive tout de suite, même dans l'app installée
 // v244 (MAJ 123) : correctif : une ligne mal placée cassait le chargement du jeu
 // v243 (MAJ 123) : coffres des récompenses au dessin de la boutique
 // v242 (MAJ 123) : village : un doigt « collé » bloquait les touchers et faisait zoomer au lieu de déplacer
@@ -47,10 +48,10 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v244';
+const CACHE = 'survolt-v245';
 const MUS = 'survolt-music-v3';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? c.put(f, r) : 0).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE && n !== MUS).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
@@ -63,7 +64,7 @@ self.addEventListener('fetch', e => {
   const page = req.mode === 'navigate' || /\.html$/.test(u.pathname);
   if (page) {   // les pages : d'abord le réseau (pour avoir la dernière version), sinon le cache — chaque page garde sa propre copie
     const key = /comptes\.html$/.test(u.pathname) ? './comptes.html' : './index.html';
-    e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return r; }).catch(() => caches.match(key).then(h => h || caches.match('./index.html'))));
+    e.respondWith(fetch(req.url, { cache: 'no-store' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return r; }).catch(() => caches.match(key).then(h => h || caches.match('./index.html'))));
     return;
   }
   // le reste (icônes, polices) : d'abord le cache
