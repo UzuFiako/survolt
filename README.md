@@ -27,6 +27,10 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v243 · MAJ 123 · Village réparé
+- `rqChest(r, z)` (menus de récompenses) dessine le même coffre que la boutique (`chestIcon`), en SVG, à la couleur de la rareté.
+- `baseEditInit` : un pointeur resté dans `bPan.ptr` (relâché hors du canvas, app en arrière-plan sans `pointercancel`) faisait passer chaque geste en pincement : zoom au lieu de déplacer, et `bPan.moved` bloquait les clics (bâtiments, monstres). Le premier doigt (`isPrimary`) vide la liste, `pointerup`/`pointercancel` sont aussi écoutés sur la fenêtre, et la liste est vidée à l'ouverture de Ma base et au retour dans l'app.
+
 ### v241 · MAJ 122 · Synergies totales, Elagabal et Hermès
 - **Synergies** (`elemSyn`) : l'altération de chaque élément est un bit (feu 1, glace 2, poison 4, foudre 8, sang 16, lumière 32, ténèbres 64, incantation 128 via `hntT`, mis par les dégâts `#c58bff`/`#d6ccff`) ; le masque complet d'un ennemi est sa synergie (`e.synM`, `e.syn = SYLEG[m] || 'y' + m`). Les 8 duos d'origine gardent leur effet ; les 239 autres passent par `synProc` (un effet par élément, combos de paires `SYTW`, onde de fusion dès 4 éléments, puissance `synPow(n)`, recharge `synCd(n)`) et `synMul` (bonus brûlure, poison, saignement).
 - **Noms** : `SYD` (28 duos), `SYT` (56 trios), `SYEPI` (tétrades = trio + élément le plus haut), pentacles = trio × duo, hexagrammes = trio × trio, `SY7` (septagrammes, par élément manquant), octogramme Fusion primordiale ; `synName(m)`, `SYTIER`, `SYALL` (247, triées).
