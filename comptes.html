@@ -3711,7 +3711,6 @@ const UP = [
   { id: 'big', n: _t('Gros calibre'), d: _t('Tirs 20 % plus gros, +5 % de dégâts. Épée : lame et coup plus grands'), r: 'b', max: 6, c: 'atk', f: s => { s.bsize *= 1.2; s.dmg *= 1.05; } },
   { id: 'multi', w: 2, n: _t('+1 canon'), d: _t('Un deuxième canon côte à côte. Épée : un coup fantôme en plus (50 à 85 % des dégâts)'), r: 'l', max: 4, c: 'atk',
     dl: [_t('Niv. 1 : deux canons côte à côte'), _t('Niv. 2 : trois canons en cône'), _t('Niv. 3 : quatre canons, cadence +50 %, dégâts −30 %'), _t('Niv. 4 : deux gros canons à +200 % de dégâts, plus deux petits canons de chaque côté (7 canons), cadence −10 %')],
-    ['🎁', _t('Coffres des défis'), _t('Les coffres des récompenses (connexion, quotidien, hebdo, passe) ont le même dessin que ceux de la boutique.')],
     f: s => { s.gun += 1; if (s.gun === 3) s.rate *= 1.5; if (s.gun === 4) s.rate *= 0.9; } },
   { id: 'pierce', n: _t('Perforant'), d: _t('Les tirs traversent 1 ennemi de plus. Épée : lame 5 % plus longue'), r: 'b', max: 5, c: 'atk', f: s => { s.pierce += 1; } },
   { id: 'bounce', n: _t('Ricochet'), d: _t('Les tirs rebondissent vers 1 ennemi de plus. Épée : le coup rebondit d’ennemi en ennemi'), r: 'e', max: 5, c: 'atk', f: s => { s.bounce += 1; } },
@@ -25061,7 +25060,8 @@ const UPD_VER = 123;
 document.addEventListener('news', () => showNews(true));
 const UPDATES = [
   { v: 123, n: _t('MAJ 123 · Village réparé'), ic: '🏰', items: [
-    ['👆', _t('Toucher et déplacer la carte'), _t('Dans le village, un doigt pouvait rester « collé » (après avoir lâché hors de la carte ou être passé sur une autre app) : on ne pouvait plus toucher les bâtiments ni les monstres, et glisser zoomait au lieu de déplacer la carte. C’est réparé.')]
+    ['👆', _t('Toucher et déplacer la carte'), _t('Dans le village, un doigt pouvait rester « collé » (après avoir lâché hors de la carte ou être passé sur une autre app) : on ne pouvait plus toucher les bâtiments ni les monstres, et glisser zoomait au lieu de déplacer la carte. C’est réparé.')],
+    ['🎁', _t('Coffres des défis'), _t('Les coffres des récompenses (connexion, quotidien, hebdo, passe) ont le même dessin que ceux de la boutique.')]
   ] },
   { v: 122, n: _t('MAJ 122 · Synergies totales, Elagabal et Hermès'), ic: '☄️', items: [
     ['🧪', _t('Toutes les combinaisons d’éléments'), _t('Feu, glace, poison, foudre, sang, lumière, ténèbres et incantation se combinent tous sur un ennemi : 2 éléments font un duo, 3 un trio, 4 une tétrade… jusqu’à l’octogramme des 8. 247 synergies, chacune avec son nom (Vapeurs mortelles, Vampire des neiges, Crépuscule…), son effet et son sceau qui tourne autour de l’ennemi.')],

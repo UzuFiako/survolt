@@ -27,7 +27,8 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
-### v243 · MAJ 123 · Village réparé
+### v244 · MAJ 123 · Village réparé
+- v244 : la ligne de nouveautés « Coffres des défis » s'était insérée dans la liste des perks (erreur de syntaxe, jeu bloqué au chargement) ; remise à sa place.
 - `rqChest(r, z)` (menus de récompenses) dessine le même coffre que la boutique (`chestIcon`), en SVG, à la couleur de la rareté.
 - `baseEditInit` : un pointeur resté dans `bPan.ptr` (relâché hors du canvas, app en arrière-plan sans `pointercancel`) faisait passer chaque geste en pincement : zoom au lieu de déplacer, et `bPan.moved` bloquait les clics (bâtiments, monstres). Le premier doigt (`isPrimary`) vide la liste, `pointerup`/`pointercancel` sont aussi écoutés sur la fenêtre, et la liste est vidée à l'ouverture de Ma base et au retour dans l'app.
 

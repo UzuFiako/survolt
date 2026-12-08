@@ -1,4 +1,5 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v244 (MAJ 123) : correctif : une ligne mal placée cassait le chargement du jeu
 // v243 (MAJ 123) : coffres des récompenses au dessin de la boutique
 // v242 (MAJ 123) : village : un doigt « collé » bloquait les touchers et faisait zoomer au lieu de déplacer
 // v241 (MAJ 122) : synergies de toutes les combinaisons d’éléments (247, de duo à octogramme) avec onglet Synergies dans l’almanach, évolutions Elagabal (8 météorites, Impact primordial) et Hermès (6 dashs, Messager des dieux), cinématique d’évolution
@@ -46,7 +47,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v243';
+const CACHE = 'survolt-v244';
 const MUS = 'survolt-music-v3';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
