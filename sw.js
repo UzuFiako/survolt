@@ -1,4 +1,8 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v249 (MAJ 125) : Ricochet dégressif, perk suprême Ricochet parfait
+// v248 (MAJ 124) : PV chiffrés sous tous les ennemis (sauf mode économie)
+// v247 (MAJ 124) : vol de vie dans les stats en partie
+// v246 (MAJ 124) : balles du joueur plus lentes (BSPK)
 // v245 (MAJ 123) : les pages sont toujours redemandées au serveur (cache: 'no-store'), sans passer par le cache du navigateur : un correctif arrive tout de suite, même dans l'app installée
 // v244 (MAJ 123) : correctif : une ligne mal placée cassait le chargement du jeu
 // v243 (MAJ 123) : coffres des récompenses au dessin de la boutique
@@ -48,7 +52,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v245';
+const CACHE = 'survolt-v249';
 const MUS = 'survolt-music-v3';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? c.put(f, r) : 0).catch(() => {})))).then(() => self.skipWaiting())); });

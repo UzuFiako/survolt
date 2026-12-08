@@ -27,6 +27,15 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v249 · MAJ 125 · Ricochet retravaillé
+- `ricK()` : dégâts gardés à chaque rebond (0,5 au niv. 1, +0,08 par niveau, 1 avec `s.ricSup`). Appliqué aux balles (`b.dmg *= ricK()` au rebond, sur ennemis et cristaux), au laser (`ricK()^k`) et à l'épée. Les altérations ne dépendent pas de ces dégâts.
+- Perk suprême `_sbounce` (Ricochet parfait) : +3 rebonds, `s.ricSup` (pas de perte), et `e.ricT` : +25 % de dégâts reçus pendant 3 s pour une cible touchée par un rebond (`b.ric`).
+
+### v248 · MAJ 124 · Balles plus lentes et vol de vie
+- v248 : PV chiffrés sous tous les ennemis (`enemyNum` pour les morts-vivants) ; avec `ECO()`, on garde l'ancienne règle (élites, mini-boss, ennemis d'au moins 1 000 PV × n° du monde).
+- v247 : ligne « Vol de vie » toujours affichée dans `#lstat` (`s.vamp` en %, 0 % de base, plus le soin de l'atelier `m_vamp` en PV/s), icône `LSI.vamp`.
+- `BSPK = 0.72` : au tir, la vitesse des balles est multipliée par `BSPK` et leur durée de vie divisée d'autant (même portée). Appliqué aussi aux tirs du partenaire en duo. Les stats affichées, la visée auto et les perks de vitesse ne changent pas.
+
 ### v245 · MAJ 123 · Village réparé
 - v245 : `sw.js` demande les pages avec `cache: 'no-store'` (et l'installation aussi) : plus d'ancienne page gardée jusqu'à 10 min par le cache HTTP, surtout dans l'app installée.
 - v244 : la ligne de nouveautés « Coffres des défis » s'était insérée dans la liste des perks (erreur de syntaxe, jeu bloqué au chargement) ; remise à sa place.
