@@ -27,6 +27,29 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v252 · MAJ 128 · L'Académie refaite
+- Roue de boss (`wheelPrize`) : cosmétique 3 % (seuils décalés : coffre < 7,5 %, équipement < 13,5 %, clé < 18,5 %, diams < 38 %, parchemins < 63 %). Roulette maudite (`dgPrize0`) : cosmétique 11 % (coffre < 20 %, équipement < 29 %, rune < 36 %, diams < 49 %, ampoules < 63 %, parchemins < 80 %).
+- Académie : 34 étapes en 6 chapitres (`ONBC` gagne « Tout le jeu »). Nouvelles étapes et scènes `ONBX` : `trans` (les 15 transformations en médaillons autour du tank, `oTank(…, { sk })` dessine le skin de la transformation, `trReqTxt(k)` = ce qu'il faut), `surv` (vol de vie à l'élimination, saignement qui soigne, invincibilité 0,55 s), `quest` (quêtes, passe, almanach), `horror` (les 9 horreurs des Backrooms dessinées avec `horrorDraw` + `HLUM`/`smileFace` dans le noir, à la lampe), `syn` (synergies d'éléments, du duo à la Fusion primordiale, avec `synName`/`synCol`), `all` (tout le contenu, 4 pages, on touche l'image pour changer de page : `ONB.tapAll`).
+- `gameCounts()` compte tout dans les tableaux du jeu (TRANS, SYALL, UP, BOSS, GSETS, RUNES, PETS, CLS, COSM(), ALM, ACH, TITLES, BASEB, BDECO, VTH…) ; `gameContent()` en fait les pages. Une étape peut avoir `t`/`d` en fonction : `onbGo` l'appelle, les nombres restent justes tout seuls.
+- `max` refait avec `oTiles()` (10 cases : niveau joueur, prestige, talents `onbTalMax()`, rangs, emplacements `onbSlotMax()`, perks en %, satellites, familiers, objets, QG). `oFit()` réduit la police pour que le texte tienne.
+- Étapes mises à jour : `worlds` (pastilles de ce que débloque chaque monde terminé + légende), `base` (le bas devient un raid : palissade, monstres, tour d'archers), `back`, `nm`, `omega`, `elem`, `garage`, `boss`.
+- Guide complet : section « 📦 Tout le contenu du jeu » remplie à l'ouverture par `gAllFill()` (même liste que l'Académie).
+
+### v251 · MAJ 127 · Équilibrage et Ma base
+- Vol de vie : plus rien au toucher (`dmgEnemy` et l'atelier dans `onHit`). `vampKill(e)` dans `kill()` : `e.max × s.vamp`, plafonné à 5 % des PV max par seconde, + `0,01 × m_vamp` PV par élimination. Set Prédateur : 5 % (2 pièces), 10 % (4 pièces).
+- Synergies d'éléments (`elemSyn`) seulement si `G.om` (dimension Oméga) ; texte de l'almanach mis à jour.
+- `INVHIT` = 0,55 s.
+- Dracula : dégâts ×1,25, PV ×1,2, saignement ×1,3, soin du saignement plafonné à 1, chauves-souris toutes les 0,75 s (×1,2, soin 0,3), Nuit de sang : morsures toutes les 0,12 s (×1,6, soin 0,35), 2 saignements et 6 % de soin au départ.
+- Roue de boss : `WSEG` avec coffre, équipement et clé ; cosmétique 1,2 % (3 % avant). Roulette maudite : `WSEGT` (coffre, ampoules, équipement, rune), cosmétique 6 % (22 % avant), plus de bonus `more`. Roulette de fin de monde : `PRIZEW` cosmétique 5 (12), rune et clé en plus.
+- Ma base : `bHiDraw()` redessine par-dessus les bâtiments la barrière touchée (`bWallSel`, contour jaune), la déco sélectionnée et la dernière achetée (`bNewD`, contour vert + flèche « NOUVEAU » 7 s). `decoPlace()` vise le centre de la vue, évite les cases cachées derrière un bâtiment, et `bcShow()` recentre la caméra si besoin.
+
+### v250 · MAJ 126 · Horreurs des Bureaux et des Poolrooms
+- Verrous : `baseUnl()` (Monde 1 fini, ou `ow1`, ou prestige) pour Ma base, `dgUnl()` (Monde 3 fini, ou `ow3`, ou prestige) pour les Backrooms. Cartes `#bBase` / `#bDg` grisées (`.lk`), cadenas, toast + secousse (`lockNudge`) au clic ; `dgOpen()`, `startDg()`, `openDgMenu()`, `baseEvents()` et le minuteur des toasts de la base respectent le verrou. Les deux entrent dans `unlList()` (popup de déblocage) ; `merge()` les marque déjà vus si le joueur y avait déjà accès.
+- Boss par étage : Niveau 0 = Hurleur puis Souriant / Innommable ; Bureaux vides = Sans-Visage (18) / Voleuse de peau (19) puis le Directeur (11) ; Poolrooms = Noyée (20) / Maître-nageur (21) puis la Chose du bassin (12). Ordre tiré au hasard par monde (`G.dgHB[z]`).
+- Nouveaux `horror` 4 à 9 : dessins (`HDRAW`), lueurs dans le noir (`HLUM`), jumpscares (`HJS`, `hJsFrame`, `HJSS`, `JSBG`), voix `face`, `skin`, `drown`, `guard` (+ `choir` pour la Chose, `lunge` pour le Directeur), `vxMel` (le Sans-Visage fredonne « Au clair de la lune »).
+- Nouvelles attaques : `still` (mannequins qui n'avancent que si tu ne les vises pas), `files`, `scream` (la musique se coupe, `hSilence`), `drag` (bras qui te traînent), `mimic` (3 copies, une seule vraie), `peel` (flaques de sang), `memo`, `call` (téléphone qui t'attire), `redact` (bandes de censure), `dive` (la Noyée sous l'eau, intouchable : `e.uw`), `hair`, `flood` (flaques d'eau), `whistle`, `lanes`, `buoy`, `hook` (perche), `tide`, `faces`, `drain`.
+- Effets : `hfx()` (mannequins, bras, copies, bandes), dangers dessinés (`h.dr`) et à effet (`h.fn`, `h.own`), flaques `blood` / `water` qui ralentissent (`P.slogT`), messages qui s'écrivent à l'écran (`hMsg`) et glitch VHS (`hGlitch`, `hOverlay`), lumière plus basse pendant ces boss, plus de flèche vers un boss caché (`stealth` / `uw`). Aperçus des attaques dans l'almanach.
+
 ### v249 · MAJ 125 · Ricochet retravaillé
 - `ricK()` : dégâts gardés à chaque rebond (0,5 au niv. 1, +0,08 par niveau, 1 avec `s.ricSup`). Appliqué aux balles (`b.dmg *= ricK()` au rebond, sur ennemis et cristaux), au laser (`ricK()^k`) et à l'épée. Les altérations ne dépendent pas de ces dégâts.
 - Perk suprême `_sbounce` (Ricochet parfait) : +3 rebonds, `s.ricSup` (pas de perte), et `e.ricT` : +25 % de dégâts reçus pendant 3 s pour une cible touchée par un rebond (`b.ric`).
