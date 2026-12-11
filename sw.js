@@ -1,4 +1,5 @@
 // Survolt : mise en cache pour jouer hors ligne. Le jeu se met à jour tout seul quand il y a du réseau.
+// v254 (MAJ 130) : parade de l'épée : renvoi seulement avec la Méga-bulle, tirs renvoyés tout droit (sauf fantômes)
 // v253 (MAJ 129) : cinématique de transformation, soin de combat plafonné à 4 %/s, satellites vampires réduits, ennemis plus malins
 // v252 (MAJ 128) : Académie refaite (34 étapes, contenu du jeu compté en direct), roue des boss 3 % de cosmétiques, roulette maudite 11 %
 // v251 (MAJ 127) : vol de vie à l'élimination, synergies en Oméga seulement, invincibilité 0,55 s, nerf Dracula, roues, contour et mise en avant dans Ma base
@@ -56,7 +57,7 @@
 // v133 (MAJ 25) : corrections et confort.
 // v132 (MAJ 24) : battle royale, trouver quelqu’un, forge et équipement premium, relevé des monnaies, défi premium.
 // v95 (MAJ 8) : cosmétiques animés, atelier et garage premium, reprise de partie, zoom, perks Super rare, paliers d’emplacement.
-const CACHE = 'survolt-v253';
+const CACHE = 'survolt-v254';
 const MUS = 'survolt-music-v3';   // v230 : les MP3 ont leur propre cache, gardé d’une version à l’autre ; changer ce nom si un morceau change (v233 : v2, pour effacer une page HTML gardée à la place d'un MP3)
 const FILES = ['./', './index.html', './comptes.html', './manifest.webmanifest', './sv-icon-192.png', './sv-icon-512.png', './sv-icon-maskable.png', './sv-apple-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? c.put(f, r) : 0).catch(() => {})))).then(() => self.skipWaiting())); });

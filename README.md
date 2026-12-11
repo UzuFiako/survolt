@@ -27,6 +27,11 @@ Après chaque mise à jour, un écran « Quoi de neuf ? » s’affiche au lancem
 
 ## Mises à jour
 
+### v254 · MAJ 130 · Parade de l'épée corrigée
+- Parade de l'épée : 100 % et renvoi (`swReflect`) seulement avec `s.supBub` (Méga-bulle). Sinon `swParry()` = 50 % + 15 points par ×1 de chance, 80 % au plus (avant : 50 % × `lkM()`, donc 100 % dès 100 de chance) ; le tir paré est détruit.
+- `swReflect` : un tir normal repart tout droit dans le sens inverse ; seul un tir fantôme (`b.hom`) vise l'ennemi le plus proche et garde un guidage (`hm: 1`). Les tirs renvoyés normaux ignorent aussi Têtes chercheuses (`b.rfl && !b.hm`).
+- Textes de Balle sous ballon / Méga-bulle mis à jour.
+
 ### v253 · MAJ 129 · Transformations spectaculaires
 - Soin de combat : `healS(v)` = une seule réserve de `SUSK` (4 %) des PV max par seconde (fenêtre `P.susW` / `P.susA` sur `G.t`). Y passent : `vampKill` (vol de vie + atelier), leech, supBlood, `bloodProc`, synergie sang, ticks de saignement, satellites vampires, invocations, drones sang/lumière, halo, chauves-souris et morsures de Dracula, pacte, critHeal, comètes sang/lumière. Hors réserve : bonus au sol, fin de vague, salles, escaliers, autels, spéciaux de transformation, bénédiction, `regen`.
 - Satellite vampire : `healS(0,5 × lv + (sup ? 1 : 0))` au lieu de `heal(lv + (sup ? 2 : 0))` ; textes de `satL` / `_ssatL` et tableau des niveaux mis à jour.
